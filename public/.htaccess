@@ -1,0 +1,36 @@
+Options -Indexes -MultiViews
+
+# Sécurité minimale
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Authorization header to PHP
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Block all hidden files except.well-known
+    RewriteRule (^|/)\.(?!well-known) - [F]
+
+    # Static resources
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^static/ - [L]
+
+    # OIDC Discovery
+    RewriteRule ^\.well-known/openid-configuration$ .well-known/openid-configuration.php [L]
+
+    # JWKS
+    RewriteRule ^jwks$ jwks.php [L]
+
+    # Front controller Slim (for everything else)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
