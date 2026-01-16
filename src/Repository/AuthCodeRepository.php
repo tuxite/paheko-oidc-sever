@@ -29,8 +29,8 @@ final class AuthCodeRepository implements AuthCodeRepositoryInterface
     {
         $stmt = ServerDatabase::get()->prepare(
             'INSERT INTO auth_codes
-            (id, user_id, client_id, scopes, expires_at, code_challenge, code_challenge_method)
-            VALUES (?, ?, ?, ?, ?, ?, ?)'
+            (id, user_id, client_id, scopes, expires_at, code_challenge, code_challenge_method, redirect_uri)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
         );
 
         $stmt->execute([
@@ -41,6 +41,7 @@ final class AuthCodeRepository implements AuthCodeRepositoryInterface
             $code->getExpiryDateTime()->getTimestamp(),
             $code->getCodeChallenge(),
             $code->getCodeChallengeMethod(),
+            $code->getRedirectUri(),
         ]);
 
         Logger::get()->info('Auth code issued', [
