@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS access_tokens (
     user_id INTEGER NOT NULL,
     client_id TEXT NOT NULL,
     scopes TEXT NOT NULL,              -- JSON array
-    issued_at INTEGER NOT NULL,         -- epoch seconds
+    issued_at INTEGER NOT NULL DEFAULT CURRENT_TIMESTAMP,         -- epoch seconds
     expires_at INTEGER NOT NULL         -- epoch seconds
 );
 
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS auth_codes (
     user_id INTEGER NOT NULL,
     client_id TEXT NOT NULL,
     scopes TEXT NOT NULL,               -- JSON array
-    issued_at INTEGER NOT NULL,
+    issued_at INTEGER NOT NULL DEFAULT CURRENT_TIMESTAMP,
     expires_at INTEGER NOT NULL,
     redirect_uri TEXT NOT NULL,
     code_challenge TEXT NULL,
