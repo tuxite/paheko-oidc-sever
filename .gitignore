@@ -1,0 +1,8 @@
+/vendor/
+/log/
+/data/
+Config.local.php
+*.py
+
+/public/static/*.png
+/public/static/*.webp
