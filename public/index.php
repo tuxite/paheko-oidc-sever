@@ -11,6 +11,15 @@ use OIDC\Config; // Theoretically called by bootstrap.php
 | Session (uniquement pour endpoints interactifs)
 |--------------------------------------------------------------------------
 */
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path'     => '/',
+    'domain'   => parse_url(Config::get('ISSUER'))['host'],
+    'secure'   => true,
+    'httponly' => true,
+    'samesite' => 'None',
+]);
+
 session_start();
 
 $app = AppFactory::create();
