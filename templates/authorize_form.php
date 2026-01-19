@@ -20,7 +20,6 @@ return <<<HTML
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            /* background-color: #011638; */
         }
         .logo {
             text-align: center;
@@ -42,7 +41,7 @@ return <<<HTML
             <!-- Remplacez le lien par votre logo -->
             <img src="./static/logo.webp" alt="Logo">
         </div>
-        <form method="post" action="/authorize">
+        <form method="post">
             <input type="hidden" name="csrf_token" value="{$_SESSION['csrf_token']}">
             <fieldset>
                 <label for="email">
