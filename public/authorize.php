@@ -11,21 +11,20 @@ use OIDC\Security\RateLimitExceededException;
 use OIDC\Repository\UserRepository;
 use OIDC\AuthorizationServerFactory;
 
+define("CSP", "default-src 'none'; "
+            . "style-src 'self' 'unsafe-inline'; "
+            . "script-src 'self' 'unsafe-inline'; "
+            . "img-src 'self'; "
+            . "base-uri 'none'; "
+            . "frame-ancestors 'none'");
+
 function withAuthorizeSecurityHeaders(ResponseInterface $response): ResponseInterface
 {
     return $response
         ->withHeader('X-Frame-Options', 'DENY')
         ->withHeader('X-Content-Type-Options', 'nosniff')
         ->withHeader('Referrer-Policy', 'no-referrer')
-        ->withHeader(
-            'Content-Security-Policy',
-            "default-src 'none'; "
-            . "style-src 'self' 'unsafe-inline'; "
-            . "img-src 'self'; "
-            . "form-action 'self'; "
-            . "base-uri 'none'; "
-            . "frame-ancestors 'none'"
-        );
+        ->withHeader('Content-Security-Policy', CSP);
 }
 
 function renderErrorPage(ResponseInterface $response, string $title, string $message): ResponseInterface
@@ -177,11 +176,12 @@ $app->map(['GET', 'POST'], '/authorize', function (
         'authorized' => $authorized
     ]);
 
-    unset($_SESSION['csrf_token']);
 
     try {
         $logger->info('Completing authorization request', ['client_id' => $clientId, 'user_id' => $user->getIdentifier()]);
-        return $server->completeAuthorizationRequest($authRequest, $response);
+        $response = $server->completeAuthorizationRequest($authRequest, $response);
+        $response = $response->withoutHeader('Content-Security-Policy');
+        return $response;
     } catch (OAuthServerException $e) {
         $logger->warning('OAuthServerException during completion', ['exception' => $e]);
         return  $e->generateHttpResponse($response);

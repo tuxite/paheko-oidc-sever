@@ -58,16 +58,6 @@ header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
-header(
-    "Content-Security-Policy: default-src 'none'; "
-  . "form-action 'self'; "
-  . "frame-ancestors 'none'; "
-  . "base-uri 'none'"
-);
-
-// header('Access-Control-Allow-Origin: *');
-// header('Access-Control-Allow-Headers: Content-Type, Authorization');
-// header('Access-Control-Allow-Methods: POST, OPTIONS');;
 
 // HSTS uniquement si HTTPS effectif
 if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
