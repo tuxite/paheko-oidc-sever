@@ -27,7 +27,8 @@ Options -Indexes -MultiViews
     RewriteRule ^\.well-known/openid-configuration$ .well-known/openid-configuration.php [L]
 
     # JWKS
-    RewriteRule ^jwks$ jwks.php [L]
+    # RewriteRule ^jwks$ jwks.php [L]
+    RewriteRule ^jwks/?$ jwks.php [L]
 
     # Front controller Slim (for everything else)
     RewriteCond %{REQUEST_FILENAME} !-f
